@@ -4,6 +4,8 @@ import java.io.Serializable;
 import java.time.ZonedDateTime;
 import java.util.Collection;
 import java.util.List;
+import java.util.Set;
+import java.util.concurrent.ConcurrentHashMap;
 
 import javax.persistence.Column;
 import javax.persistence.Entity;
@@ -13,6 +15,9 @@ import javax.persistence.PostLoad;
 import javax.persistence.PrePersist;
 import javax.persistence.Table;
 import javax.persistence.Transient;
+
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import net.mixednutz.api.core.model.TimelineElement;
 import net.mixednutz.api.model.IAction;
@@ -28,7 +33,11 @@ import net.mixednutz.api.model.IVisibility;
 @Entity
 @Table(name = "x_content")
 public class ExternalFeedTimelineElement implements ITimelineElement {
-		
+
+	private static final Logger LOG = LoggerFactory.getLogger(ExternalFeedTimelineElement.class);
+
+	private static final Set<String> MISSING_CLASSES_WARNED = ConcurrentHashMap.newKeySet();
+
 	//Deserialized Element
 	private ITimelineElement element;
 	
@@ -143,11 +152,16 @@ public class ExternalFeedTimelineElement implements ITimelineElement {
 		return fromClassName(this.elementClassName);
 	}
 	
-	private static Class<? extends ITimelineElement> fromClassName(String className) {
+	static Class<? extends ITimelineElement> fromClassName(String className) {
 		try {
 			return Class.forName(className).asSubclass(ITimelineElement.class);
 		} catch (ClassNotFoundException e) {
-			e.printStackTrace();
+			// Stored content from a provider whose module is gone (e.g. Twitter):
+			// read it as a plain TimelineElement, and warn once per class
+			if (MISSING_CLASSES_WARNED.add(className)) {
+				LOG.warn("Element class {} not found, reading stored content as {}. Further rows of this class are read the same way without a warning.",
+						className, TimelineElement.class.getSimpleName());
+			}
 			return TimelineElement.class;
 		}
 	}
