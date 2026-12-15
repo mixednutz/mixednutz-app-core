@@ -167,6 +167,7 @@ public class ExternalCredentials {
 		implements IOauth2Credentials {
 			
 		public static final String OAUTH2 = "oauth2";
+		static final int TOKEN_LENGTH = 2048;
 		
 		private String authCode;
 		private String refreshToken;
@@ -177,6 +178,11 @@ public class ExternalCredentials {
 			super(OAUTH2);
 		}
 
+		/*
+		 * Tokens can be long: Bluesky's are JWTs of ~400+ characters. Existing
+		 * databases need a manual ALTER (ddl-auto update doesn't widen columns).
+		 */
+		@Column(name = "auth_code", length = TOKEN_LENGTH)
 		public String getAuthCode() {
 			return authCode;
 		}
@@ -184,6 +190,7 @@ public class ExternalCredentials {
 			this.authCode = authCode;
 		}
 		@JsonIgnore
+		@Column(name = "refresh_token", length = TOKEN_LENGTH)
 		public String getRefreshToken() {
 			return refreshToken;
 		}
