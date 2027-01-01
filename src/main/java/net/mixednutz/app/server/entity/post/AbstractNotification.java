@@ -2,19 +2,18 @@ package net.mixednutz.app.server.entity.post;
 
 import java.time.ZonedDateTime;
 
-import javax.persistence.Column;
-import javax.persistence.DiscriminatorColumn;
-import javax.persistence.DiscriminatorType;
-import javax.persistence.Entity;
-import javax.persistence.GeneratedValue;
-import javax.persistence.GenerationType;
-import javax.persistence.Id;
-import javax.persistence.Inheritance;
-import javax.persistence.InheritanceType;
-import javax.persistence.PrePersist;
-import javax.persistence.Table;
-
-import org.hibernate.annotations.GenericGenerator;
+import jakarta.persistence.Column;
+import jakarta.persistence.DiscriminatorColumn;
+import jakarta.persistence.DiscriminatorType;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Inheritance;
+import jakarta.persistence.InheritanceType;
+import jakarta.persistence.PrePersist;
+import jakarta.persistence.Table;
+import jakarta.persistence.TableGenerator;
 
 import com.fasterxml.jackson.annotation.JsonTypeInfo;
 import com.fasterxml.jackson.annotation.JsonTypeInfo.As;
@@ -52,8 +51,10 @@ public class AbstractNotification implements PostNotification {
 	
 	@Id
 	@Column(name="notification_id")
-	@GeneratedValue(strategy = GenerationType.TABLE)
-	@GenericGenerator(name="system-native", strategy = "native")
+	@GeneratedValue(strategy = GenerationType.TABLE, generator = "hibernate_sequences")
+	@TableGenerator(name = "hibernate_sequences", table = "hibernate_sequences",
+		pkColumnName = "sequence_name", valueColumnName = "next_val",
+		pkColumnValue = "default", allocationSize = 1)
 	public Long getId(){
 		return id;
 	}

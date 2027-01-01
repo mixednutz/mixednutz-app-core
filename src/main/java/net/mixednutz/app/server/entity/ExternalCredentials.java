@@ -2,23 +2,23 @@ package net.mixednutz.app.server.entity;
 
 import java.time.ZonedDateTime;
 
-import javax.persistence.Column;
-import javax.persistence.DiscriminatorColumn;
-import javax.persistence.DiscriminatorType;
-import javax.persistence.Entity;
-import javax.persistence.GeneratedValue;
-import javax.persistence.GenerationType;
-import javax.persistence.Id;
-import javax.persistence.Inheritance;
-import javax.persistence.InheritanceType;
-import javax.persistence.JoinColumn;
-import javax.persistence.ManyToOne;
-import javax.persistence.PrePersist;
-import javax.persistence.PreUpdate;
-import javax.persistence.Table;
-import javax.persistence.Transient;
+import jakarta.persistence.Column;
+import jakarta.persistence.DiscriminatorColumn;
+import jakarta.persistence.DiscriminatorType;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Inheritance;
+import jakarta.persistence.InheritanceType;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.PrePersist;
+import jakarta.persistence.PreUpdate;
+import jakarta.persistence.Table;
+import jakarta.persistence.TableGenerator;
+import jakarta.persistence.Transient;
 
-import org.hibernate.annotations.GenericGenerator;
 import org.springframework.social.connect.ConnectionData;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
@@ -55,8 +55,10 @@ public class ExternalCredentials {
 
 		@Id
 		@Column(name = "cred_id")
-		@GenericGenerator(name = "system-native", strategy = "native")
-		@GeneratedValue(strategy = GenerationType.TABLE)
+		@GeneratedValue(strategy = GenerationType.TABLE, generator = "hibernate_sequences")
+		@TableGenerator(name = "hibernate_sequences", table = "hibernate_sequences",
+			pkColumnName = "sequence_name", valueColumnName = "next_val",
+			pkColumnValue = "default", allocationSize = 1)
 		public Long getId() {
 			return this.id;
 		}

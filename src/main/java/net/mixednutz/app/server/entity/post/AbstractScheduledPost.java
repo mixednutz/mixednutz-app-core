@@ -6,18 +6,19 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.stream.Collectors;
 
-import javax.persistence.Column;
-import javax.persistence.DiscriminatorColumn;
-import javax.persistence.DiscriminatorType;
-import javax.persistence.Entity;
-import javax.persistence.GeneratedValue;
-import javax.persistence.Id;
-import javax.persistence.Inheritance;
-import javax.persistence.InheritanceType;
-import javax.persistence.Lob;
-import javax.persistence.Table;
-import javax.persistence.Transient;
+import jakarta.persistence.Column;
+import jakarta.persistence.DiscriminatorColumn;
+import jakarta.persistence.DiscriminatorType;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.Id;
+import jakarta.persistence.Inheritance;
+import jakarta.persistence.InheritanceType;
+import jakarta.persistence.Lob;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
 
+import org.hibernate.Length;
 import org.hibernate.annotations.GenericGenerator;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -122,7 +123,7 @@ public abstract class AbstractScheduledPost implements ScheduledPost  {
 		return externalFeedData;
 	}
 	@Lob
-	@Column(name="externalFeedData")
+	@Column(name="externalFeedData", length=Length.LONG32)
 	public String getExternalFeedDataString() {
 		if (externalFeedData!=null) {
 			return toJson(externalFeedData);

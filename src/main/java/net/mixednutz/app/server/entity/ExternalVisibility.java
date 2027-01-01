@@ -1,13 +1,12 @@
 package net.mixednutz.app.server.entity;
 
-import javax.persistence.Column;
-import javax.persistence.Entity;
-import javax.persistence.GeneratedValue;
-import javax.persistence.GenerationType;
-import javax.persistence.Id;
-import javax.persistence.Table;
-
-import org.hibernate.annotations.GenericGenerator;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import jakarta.persistence.TableGenerator;
 
 /**
  * A visibility list (or role) maintained by an external system.
@@ -55,8 +54,10 @@ public class ExternalVisibility {
 	
 	@Id
 	@Column(name = "external_visibility_id")
-	@GeneratedValue(strategy = GenerationType.TABLE)
-	@GenericGenerator(name = "system-native", strategy = "native")
+	@GeneratedValue(strategy = GenerationType.TABLE, generator = "hibernate_sequences")
+	@TableGenerator(name = "hibernate_sequences", table = "hibernate_sequences",
+		pkColumnName = "sequence_name", valueColumnName = "next_val",
+		pkColumnValue = "default", allocationSize = 1)
 	public Long getId() {
 		return id;
 	}

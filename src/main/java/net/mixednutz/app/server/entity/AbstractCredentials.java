@@ -1,6 +1,6 @@
 package net.mixednutz.app.server.entity;
 
-import javax.persistence.MappedSuperclass;
+import jakarta.persistence.MappedSuperclass;
 
 import net.mixednutz.api.provider.ICredentials;
 

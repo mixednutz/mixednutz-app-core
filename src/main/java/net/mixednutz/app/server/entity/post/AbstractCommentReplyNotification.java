@@ -2,9 +2,9 @@ package net.mixednutz.app.server.entity.post;
 
 import java.time.ZonedDateTime;
 
-import javax.persistence.Column;
-import javax.persistence.MappedSuperclass;
-import javax.persistence.Transient;
+import jakarta.persistence.Column;
+import jakarta.persistence.MappedSuperclass;
+import jakarta.persistence.Transient;
 
 @MappedSuperclass
 public abstract class AbstractCommentReplyNotification<C extends PostComment> extends AbstractNotification {

@@ -1,8 +1,8 @@
 package net.mixednutz.app.server.entity.post;
 
-import javax.persistence.Column;
-import javax.persistence.MappedSuperclass;
-import javax.persistence.Transient;
+import jakarta.persistence.Column;
+import jakarta.persistence.MappedSuperclass;
+import jakarta.persistence.Transient;
 
 @MappedSuperclass
 public abstract class AbstractReactionNotification<P extends Post<C>, C extends PostComment, R extends PostReaction> extends AbstractNotification {

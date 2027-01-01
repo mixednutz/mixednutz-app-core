@@ -1,13 +1,15 @@
 package net.mixednutz.app.server.entity;
 
-import javax.persistence.CascadeType;
-import javax.persistence.Column;
-import javax.persistence.Entity;
-import javax.persistence.FetchType;
-import javax.persistence.Id;
-import javax.persistence.Lob;
-import javax.persistence.OneToOne;
-import javax.persistence.PrimaryKeyJoinColumn;
+import jakarta.persistence.CascadeType;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Lob;
+import jakarta.persistence.OneToOne;
+import jakarta.persistence.PrimaryKeyJoinColumn;
+
+import org.hibernate.Length;
 
 @Entity
 public class UserKey {
@@ -38,7 +40,7 @@ public class UserKey {
 		this.user = user;
 	}
 	@Lob
-	@Column(name="private_key")
+	@Column(name="private_key", length=Length.LONG32)
 	public byte[] getPrivateKey() {
 		return privateKey;
 	}
@@ -46,7 +48,7 @@ public class UserKey {
 		this.privateKey = privateKey;
 	}
 	@Lob
-	@Column(name="public_key")
+	@Column(name="public_key", length=Length.LONG32)
 	public byte[] getPublicKey() {
 		return publicKey;
 	}

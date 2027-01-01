@@ -16,7 +16,7 @@
 	<parent>
 		<groupId>org.springframework.boot</groupId>
 		<artifactId>spring-boot-starter-parent</artifactId>
-		<version>2.6.14</version>
+		<version>3.5.16</version>
 		<relativePath /> <!-- lookup parent from repository -->
 	</parent>
 	
@@ -51,6 +51,13 @@
 			<releases><enabled>true</enabled></releases>
        		<snapshots><enabled>true</enabled></snapshots>
 		</repository>
+		<repository>
+			<id>github-mixednutz-spring-social</id>
+			<name>GitHub MixedNutz Spring Social fork</name>
+			<url>https://maven.pkg.github.com/mixednutz/spring-social</url>
+			<releases><enabled>true</enabled></releases>
+			<snapshots><enabled>false</enabled></snapshots>
+		</repository>
 	</repositories>
 
 	<properties>
@@ -60,7 +67,7 @@
 		<mixednutz-api.version>2.1.6.2</mixednutz-api.version>
 		<activitypub-api-core.version>0.0.7.1</activitypub-api-core.version>
 		<activitypub-api-rest.version>0.0.1.1</activitypub-api-rest.version>
-		<spring-social.version>1.1.6.RELEASE</spring-social.version>
+		<spring-social.version>2.0.1</spring-social.version>
 	</properties>
 
 	<build>
@@ -172,7 +179,7 @@
 		</dependency>
 		
 		<dependency>
-	        <groupId>org.springframework.social</groupId>
+	        <groupId>net.mixednutz.social</groupId>
 	        <artifactId>spring-social-web</artifactId>
 	        <version>${spring-social.version}</version>
 	        <scope>provided</scope>

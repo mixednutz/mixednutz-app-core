@@ -5,7 +5,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
 
-import javax.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletRequest;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -48,13 +48,13 @@ public class ActivityPubManagerImpl implements ActivityPubManager {
 	
 	public URI getActorUri(String username) {
 		return UriComponentsBuilder
-				.fromHttpUrl(networkInfo.getBaseUrl()+URI_PREFIX+USER_ACTOR_ENDPOINT)
+				.fromUriString(networkInfo.getBaseUrl()+URI_PREFIX+USER_ACTOR_ENDPOINT)
 				.buildAndExpand(Map.of("username",username)).toUri();
 	}
 	
 	public URI getFollowersUri(String username) {
 		return UriComponentsBuilder
-				.fromHttpUrl(networkInfo.getBaseUrl()+URI_PREFIX+USER_FOLLOWERS_ENDPOINT)
+				.fromUriString(networkInfo.getBaseUrl()+URI_PREFIX+USER_FOLLOWERS_ENDPOINT)
 				.buildAndExpand(Map.of("username",username)).toUri();
 	}
 	
