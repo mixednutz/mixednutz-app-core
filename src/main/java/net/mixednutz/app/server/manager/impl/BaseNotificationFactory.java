@@ -4,7 +4,7 @@ import java.util.Collections;
 import java.util.List;
 import java.util.stream.Collectors;
 
-import javax.persistence.criteria.CriteriaBuilder.In;
+import jakarta.persistence.criteria.CriteriaBuilder.In;
 
 import org.springframework.beans.factory.annotation.Autowired;
 
@@ -28,7 +28,7 @@ public class BaseNotificationFactory {
 
 		if (!commentIds.isEmpty()) {
 			return notificationRepository.loadNotifications((criteriaBuilder, itemRoot) ->{
-				In<Long> inClause = criteriaBuilder.in(itemRoot.get("inReplyTo"));
+				In<Long> inClause = criteriaBuilder.in(itemRoot.get("inReplyToId"));
 				for (Long commentId: commentIds) {
 					inClause.value(commentId);
 				}

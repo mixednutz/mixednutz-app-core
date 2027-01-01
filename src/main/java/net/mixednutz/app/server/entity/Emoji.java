@@ -3,15 +3,12 @@ package net.mixednutz.app.server.entity;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-import javax.persistence.Column;
-import javax.persistence.Entity;
-import javax.persistence.GeneratedValue;
-import javax.persistence.Id;
-import javax.persistence.ManyToOne;
-import javax.persistence.Table;
-import javax.persistence.Transient;
-
-import org.hibernate.annotations.GenericGenerator;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Id;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
 
@@ -28,8 +25,6 @@ public class Emoji  {
 	
 	
 	@Column(name="emoji_id")
-	@GeneratedValue(generator="system-native")
-	@GenericGenerator(name="system-native", strategy = "native")
 	public Integer getSortId() {
 		return sortId;
 	}

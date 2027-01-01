@@ -7,18 +7,19 @@ import java.time.ZonedDateTime;
 import java.util.List;
 import java.util.concurrent.atomic.AtomicInteger;
 
-import javax.persistence.Column;
-import javax.persistence.ConstraintMode;
-import javax.persistence.ForeignKey;
-import javax.persistence.GeneratedValue;
-import javax.persistence.Id;
-import javax.persistence.JoinColumn;
-import javax.persistence.Lob;
-import javax.persistence.ManyToOne;
-import javax.persistence.MappedSuperclass;
-import javax.persistence.PrePersist;
-import javax.persistence.Transient;
+import jakarta.persistence.Column;
+import jakarta.persistence.ConstraintMode;
+import jakarta.persistence.ForeignKey;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.Lob;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.MappedSuperclass;
+import jakarta.persistence.PrePersist;
+import jakarta.persistence.Transient;
 
+import org.hibernate.Length;
 import org.hibernate.annotations.GenericGenerator;
 import org.hibernate.annotations.NotFound;
 import org.hibernate.annotations.NotFoundAction;
@@ -34,7 +35,6 @@ import net.mixednutz.app.server.entity.Visibility;
 public abstract class AbstractPost<C extends AbstractPostComment> implements Post<C> {
 			
 	private int hashCode = Integer.MIN_VALUE;
-	private static final int DESCRIPTION_LENGTH = 511;
 	
 	private Long id;
 	private String description;
@@ -77,7 +77,7 @@ public abstract class AbstractPost<C extends AbstractPostComment> implements Pos
 	}
 
 	@Lob
-	@Column(name="description", length=DESCRIPTION_LENGTH)
+	@Column(name="description", length=Length.LONG32)
 //	@Column(name="description", columnDefinition="LONGTEXT")
 	public String getDescription() {
 		return description;

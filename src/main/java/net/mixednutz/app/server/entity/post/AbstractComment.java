@@ -2,13 +2,15 @@ package net.mixednutz.app.server.entity.post;
 
 import java.time.ZonedDateTime;
 
-import javax.persistence.Column;
-import javax.persistence.JoinColumn;
-import javax.persistence.Lob;
-import javax.persistence.ManyToOne;
-import javax.persistence.MappedSuperclass;
-import javax.persistence.PrePersist;
-import javax.persistence.PreUpdate;
+import jakarta.persistence.Column;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.Lob;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.MappedSuperclass;
+import jakarta.persistence.PrePersist;
+import jakarta.persistence.PreUpdate;
+
+import org.hibernate.Length;
 
 import net.mixednutz.app.server.entity.User;
 
@@ -53,7 +55,7 @@ public abstract class AbstractComment implements Comment{
 	 * @return Returns the body.
 	 */
 	@Lob
-	@Column(name="body")
+	@Column(name="body", length=Length.LONG32)
 //	@Column(name="body", columnDefinition="LONGTEXT")
 	public String getBody() {
 		return body;

@@ -2,7 +2,7 @@ package net.mixednutz.api.activitypub;
 
 import java.net.URI;
 
-import javax.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletRequest;
 
 import org.w3c.activitystreams.model.BaseObjectOrLink;
 import org.w3c.activitystreams.model.Note;
