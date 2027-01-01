@@ -1,6 +1,7 @@
 package net.mixednutz.app.server.entity;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertSame;
 
 import org.junit.jupiter.api.Test;
@@ -39,6 +40,35 @@ public class ExternalFeedTimelineElementTest {
 
 		assertSame(TimelineElement.class, element.getElementClass());
 		assertEquals("@someone", element.getPostedByUser().getUsername());
+	}
+
+	@Test
+	public void textOfThePost_isSafeHtml() {
+		TimelineElement post = new TimelineElement();
+		post.setUri("at://post");
+		post.setTitle("<script>alert(1)</script>");
+		post.setDescription("the <div> tag <img src=x onerror=alert(1)> caf\u00e9 \uD83D\uDE00\nTom & Jerry");
+
+		ExternalFeedTimelineElement element = new ExternalFeedTimelineElement(post);
+
+		assertEquals("&lt;script&gt;alert(1)&lt;/script&gt;", element.getTitle());
+		assertEquals("the &lt;div&gt; tag &lt;img src=x onerror=alert(1)&gt; caf\u00e9 \uD83D\uDE00\nTom &amp; Jerry",
+				element.getDescription());
+		// The stored post keeps the text as it was typed
+		assertEquals(post.getDescription(), element.getElement().getDescription());
+	}
+
+	@Test
+	public void encodedText_isNotEncodedTwice() {
+		assertEquals("Tom &amp; Jerry &lt;3", ExternalFeedTimelineElement.textToHtml("Tom &amp; Jerry &lt;3"));
+		assertEquals("&lt;script&gt;", ExternalFeedTimelineElement.textToHtml("&#60;script&gt;"));
+		assertEquals("&amp;lt;b&amp;gt;", ExternalFeedTimelineElement.textToHtml("&amp;lt;b&amp;gt;"));
+	}
+
+	@Test
+	public void noText_isLeftAlone() {
+		assertNull(ExternalFeedTimelineElement.textToHtml(null));
+		assertEquals("", ExternalFeedTimelineElement.textToHtml(""));
 	}
 
 	@Test
