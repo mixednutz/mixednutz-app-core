@@ -1,6 +1,7 @@
 package net.mixednutz.app.server.entity;
 
 import java.io.Serializable;
+import java.nio.charset.StandardCharsets;
 import java.time.ZonedDateTime;
 import java.util.Collection;
 import java.util.List;
@@ -20,6 +21,7 @@ import org.hibernate.Length;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.web.util.HtmlUtils;
 
 import net.mixednutz.api.core.model.TimelineElement;
 import net.mixednutz.api.model.IAction;
@@ -233,14 +235,37 @@ public class ExternalFeedTimelineElement implements ITimelineElement {
 		return element.getReference();
 	}
 
+	/**
+	 * The title as HTML that is safe to put in a page.
+	 * @see #textToHtml(String)
+	 */
 	@Transient
 	public String getTitle() {
-		return element.getTitle();
+		return textToHtml(element.getTitle());
 	}
 
+	/**
+	 * The text of the post as HTML that is safe to put in a page.
+	 * @see #textToHtml(String)
+	 */
 	@Transient
 	public String getDescription() {
-		return element.getDescription();
+		return textToHtml(element.getDescription());
+	}
+	
+	/**
+	 * Other networks give us the text of a post exactly as somebody typed it,
+	 * which can include tags and scripts. Pages put it in as HTML, so encode it:
+	 * tags are then shown as text. Formatting that matters is in the embed.
+	 * 
+	 * Some networks (Twitter) already encode the text. It is decoded first so
+	 * it isn't encoded twice.
+	 */
+	static String textToHtml(String text) {
+		if (text==null) {
+			return null;
+		}
+		return HtmlUtils.htmlEscape(HtmlUtils.htmlUnescape(text), StandardCharsets.UTF_8.name());
 	}
 
 	@Transient
